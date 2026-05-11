@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayaanle LK — Visual Artist</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080808;--bg2:#0f0f0f;--text:#e8e4dc;--muted:#666;--dim:#2a2a2a;--accent:#d4a853;--accent2:#7c6fd4;--white:#f5f2ec}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Georgia',serif;overflow-x:hidden}
+*{cursor:none}
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(212,168,83,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.1s ease}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center}
+nav::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,0.97),transparent);pointer-events:none}
+.nav-logo{position:relative;z-index:1}
+.logo-main{font-size:1rem;font-weight:400;letter-spacing:5px;text-transform:uppercase;color:var(--white)}
+.logo-sub{font-size:0.55rem;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:2px;font-family:'Segoe UI',sans-serif}
+.nav-links{display:flex;gap:2rem;position:relative;z-index:1}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;font-family:'Segoe UI',sans-serif;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0.38;filter:grayscale(10%)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,1) 0%,rgba(8,8,8,0.5) 45%,rgba(8,8,8,0.1) 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,168,83,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,0.02) 1px,transparent 1px);background-size:80px 80px}
+.hero-content{position:relative;z-index:2;padding:0 3rem 5rem;max-width:680px}
+.hero-eyebrow{font-size:0.6rem;letter-spacing:5px;color:var(--accent);text-transform:uppercase;font-family:'Segoe UI',sans-serif;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--accent)}
+.hero-name{font-size:clamp(2.5rem,7vw,6rem);font-weight:400;line-height:0.95;color:var(--white);margin-bottom:0.5rem}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-subtitle{font-size:0.72rem;color:var(--muted);letter-spacing:3px;margin-bottom:1.5rem;font-family:'Segoe UI',sans-serif;text-transform:uppercase}
+.hero-quote{font-size:0.95rem;color:#888;line-height:2;font-style:italic;margin-bottom:2.5rem;max-width:480px;border-left:2px solid var(--accent);padding-left:1.5rem}
+.hero-stats{display:flex;gap:2.5rem;margin-bottom:3rem}
+.hstat-num{font-size:1.8rem;color:var(--accent);font-weight:400;line-height:1}
+.hstat-label{font-size:0.52rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-family:'Segoe UI',sans-serif;margin-top:4px}
+.hero-ctas{display:flex;gap:1.5rem;flex-wrap:wrap}
+.hero-cta{display:inline-flex;align-items:center;gap:0.75rem;color:var(--accent);text-decoration:none;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;font-family:'Segoe UI',sans-serif;border-bottom:1px solid rgba(212,168,83,0.3);padding-bottom:0.4rem;transition:gap 0.3s}
+.hero-cta:hover{gap:1.2rem}
+.hero-cta.alt{color:var(--accent2);border-bottom-color:rgba(124,111,212,0.3)}
+.scroll-hint{position:absolute;bottom:2rem;right:3rem;z-index:2;display:flex;align-items:center;gap:0.75rem}
+.scroll-line{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--accent));animation:la 2s ease infinite}
+@keyframes la{0%,100%{opacity:0.3}50%{opacity:1}}
+.scroll-text{font-size:0.52rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-family:'Segoe UI',sans-serif}
+
+/* SERIES DIVIDER */
+.series-header{padding:6rem 3rem 0;display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--dim)}
+.series-left{}
+.series-eyebrow{font-size:0.58rem;letter-spacing:5px;color:var(--accent);text-transform:uppercase;font-family:'Segoe UI',sans-serif;margin-bottom:0.75rem;display:flex;align-items:center;gap:1rem}
+.series-eyebrow::before{content:'';width:30px;height:1px;background:var(--accent)}
+.series-eyebrow.alt{color:var(--accent2)}
+.series-eyebrow.alt::before{background:var(--accent2)}
+.series-title{font-size:clamp(2rem,4vw,3.5rem);color:var(--white);font-weight:400;line-height:1;margin-bottom:0.5rem}
+.series-desc-short{font-size:0.78rem;color:#666;font-family:'Segoe UI',sans-serif;line-height:1.8;max-width:500px;margin-top:1rem;margin-bottom:3rem}
+.series-views{font-size:0.6rem;letter-spacing:3px;color:var(--muted);font-family:'Segoe UI',sans-serif;text-transform:uppercase}
+.series-views span{color:var(--accent);font-size:1.2rem;display:block;margin-bottom:0.2rem}
+
+/* GALLERY WORKS */
+.gallery{padding:0 0 4rem}
+.work-item{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;border-top:1px solid var(--dim);cursor:none;overflow:hidden}
+.work-item:nth-child(even){direction:rtl}
+.work-item:nth-child(even) .work-info,.work-item:nth-child(even) .work-img-wrap{direction:ltr}
+.work-img-wrap{position:relative;overflow:hidden;background:var(--bg2)}
+.work-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);filter:grayscale(8%)}
+.work-item:hover .work-img-wrap img{transform:scale(1.04);filter:grayscale(0%)}
+.work-info{padding:3.5rem;display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
+.work-num{font-size:3.5rem;color:var(--dim);font-weight:400;line-height:1;margin-bottom:1.25rem;font-family:'Segoe UI',sans-serif}
+.work-series-tag{font-size:0.55rem;letter-spacing:3px;text-transform:uppercase;font-family:'Segoe UI',sans-serif;color:var(--accent);margin-bottom:0.75rem}
+.work-series-tag.alt{color:var(--accent2)}
+.work-title{font-size:clamp(1.2rem,2.2vw,2rem);color:var(--white);font-weight:400;line-height:1.2;margin-bottom:0.85rem}
+.work-caption{font-size:0.8rem;color:#777;line-height:2;font-family:'Segoe UI',sans-serif;margin-bottom:1.75rem;font-style:italic}
+.work-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+.tag{font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;font-family:'Segoe UI',sans-serif;color:var(--accent);border:1px solid rgba(212,168,83,0.2);padding:0.25rem 0.75rem}
+.tag.alt{color:var(--accent2);border-color:rgba(124,111,212,0.2)}
+
+@media(max-width:768px){
+  .work-item{grid-template-columns:1fr;min-height:auto}
+  .work-item:nth-child(even){direction:ltr}
+  .work-img-wrap{height:75vw}
+  .work-info{padding:2rem 1.5rem}
+  .work-num{font-size:2.2rem;margin-bottom:0.75rem}
+  nav{padding:1.25rem 1.5rem}
+  .nav-links{display:none}
+  .hero-content{padding:0 1.5rem 4rem}
+  .series-header{padding:4rem 1.5rem 0;flex-direction:column;gap:1rem}
+  .hero-stats{gap:1.5rem}
+  .scroll-hint{display:none}
+}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.97);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem}
+.lightbox.open{display:flex}
+.lb-img{max-width:88vw;max-height:80vh;object-fit:contain}
+.lb-close{position:absolute;top:1.75rem;right:1.75rem;background:none;border:1px solid var(--dim);color:var(--muted);width:44px;height:44px;border-radius:50%;font-size:1rem;cursor:none;transition:all 0.2s;font-family:'Segoe UI',sans-serif}
+.lb-close:hover{border-color:var(--accent);color:var(--accent)}
+.lb-meta{position:absolute;bottom:1.75rem;left:50%;transform:translateX(-50%);text-align:center;width:90%}
+.lb-series{font-size:0.55rem;color:var(--accent);letter-spacing:3px;font-family:'Segoe UI',sans-serif;margin-bottom:0.3rem;text-transform:uppercase}
+.lb-title{font-size:1.1rem;color:var(--white);margin-bottom:0.3rem}
+.lb-caption{font-size:0.72rem;color:var(--muted);font-family:'Segoe UI',sans-serif;font-style:italic;max-width:480px;margin:0 auto}
+
+footer{border-top:1px solid var(--dim);padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-size:0.78rem;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+.footer-copy{font-size:0.56rem;letter-spacing:2px;color:var(--dim);font-family:'Segoe UI',sans-serif}
+
+/* UPLOAD */
+#upload-banner{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:200;background:rgba(8,8,8,0.96);border:1px solid rgba(212,168,83,0.35);padding:0.85rem 1.75rem;display:flex;align-items:center;gap:1.25rem;font-family:'Segoe UI',sans-serif;border-radius:2px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-main">Ayaanle LK</div>
+    <div class="logo-sub">Visual Artist · Somaliland</div>
+  </div>
+  <div class="nav-links">
+    <a href="#hadhka">Hadhka Rajada</a>
+    <a href="#muraayada">Muraayadda Nolosha</a>
+    <a href="mailto:ayaanlelk@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-bg-img" id="herobg" src="" alt="">
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Somaliland · Cinematic Surrealism · Gorof Agency</div>
+    <h1 class="hero-name">Ayaanle<br><em>LK</em></h1>
+    <div class="hero-subtitle">Visual Artist · Creative Director · AI Engineer</div>
+    <p class="hero-quote">"Sawir kasta wuxuu sheegaa xaqiiqda la arkayno — laakiin aan la ahayn mid la sheegi karo."</p>
+    <div class="hero-stats">
+      <div><div class="hstat-num">774K</div><div class="hstat-label">Total Views</div></div>
+      <div><div class="hstat-num">2</div><div class="hstat-label">Series</div></div>
+      <div><div class="hstat-num">15</div><div class="hstat-label">Works</div></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#hadhka" class="hero-cta">Hadhka Rajada →</a>
+      <a href="#muraayada" class="hero-cta alt">Muraayadda Nolosha →</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><div class="scroll-text">Scroll</div></div>
+</section>
+
+<!-- SERIES 1: HADHKA RAJADA -->
+<section id="hadhka">
+  <div class="series-header">
+    <div class="series-left">
+      <div class="series-eyebrow">Series 01 · 2024</div>
+      <h2 class="series-title">Hadhka<br>Rajada</h2>
+      <p class="series-desc-short">The Illusion of Hope. A cinematic surrealist series exploring ambition, identity, and opportunity in contemporary Somaliland. Diplomas, CVs, chains — each frame confronts the gap between dreams and reality.</p>
+    </div>
+    <div class="series-views"><span>774K</span>Views</div>
+  </div>
+  <div class="gallery" id="gallery1"></div>
+</section>
+
+<!-- SERIES 2: MURAAYADDA NOLOSHA -->
+<section id="muraayada">
+  <div class="series-header">
+    <div class="series-left">
+      <div class="series-eyebrow alt">Series 02 · 2024</div>
+      <h2 class="series-title">Muraayadda<br>Nolosha</h2>
+      <p class="series-desc-short">Mirror of Conscience. A visual exploration of identity, duality, and the reflection between who we are and who we aspire to be. 100,000 views — a loyal fanbase across East Africa.</p>
+    </div>
+    <div class="series-views"><span style="color:var(--accent2)">100K</span>Views</div>
+  </div>
+  <div class="gallery" id="gallery2"></div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb" onclick="closeLB(event)">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <img class="lb-img" id="lb-img" src="" alt="">
+  <div class="lb-meta">
+    <div class="lb-series" id="lb-series"></div>
+    <div class="lb-title" id="lb-title"></div>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Ayaanle LK · Gorof Agency · Somaliland</div>
+  <div class="footer-copy">© 2026 All Rights Reserved</div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cursor'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+
+const series1=[
+  {num:"01",title:"Qalinku Waa Silsilad",caption:"Shahaadada waxay noqotay xarig halkii ay noqon lahayd furitaan. Ninku wuxuu u soo bannaanaaday xilliga suuqa ugu dadka badan — laakiin cidna ma arkin.",tags:["Conceptual","Surrealism","Identity"]},
+  {num:"02",title:"CV-ga Iyo Albaabka Xidhan",caption:"Xafiiska dahab leh wuu muuqdaa laakiin silsiladaha dahab ah ayaa meesha ku wareegsan. Lacagtu waa jirta, fursaduna waa jirta — laakiin albaabka waa xidhan yahay.",tags:["AI Art","Surrealism","Opportunity"]},
+  {num:"03",title:"Kursigii Cidlada",caption:"Xirfad leh, diyaar ah, suit iyo tie wata — laakiin wuxuu fadhiistaa dhulka bannaan ee Hargeisa. Magacaagu wuxuu ku qoran yahay dhismaha gadaashiis.",tags:["Photography","Hargeisa","Reality"]},
+  {num:"04",title:"Waqtigu Wuu Dherdheeranyahay",caption:"Saacadda waa la jaray. Adduunka ayaa wareegaya oo dadku way socdaan — laakiin isagu wuu fadhiistaa oo xidhan xididadka dhulka.",tags:["Surrealism","Time","Street"]},
+  {num:"05",title:"Shahaadada Gacanta Laabay",caption:"Laba shahaadood oo uu gacmuhu qabto — laakiin loox bireed ayaa iyaga xidha. Waxbarashadu waxay noqotay culeys ka badan qiimo.",tags:["Conceptual","Education","Chains"]},
+  {num:"06",title:"Bixitaanka Cidlada",caption:"Duuliyuhu dib kuma eegaan marka ay baxaan. Raadkiisa ayaa ka hadhay ciidda — laakiin jihadiisu waxay ahayd meel aan la gaari karin.",tags:["Photography","Desert","Journey"]},
+  {num:"07",title:"Codka Burburiya",caption:"Maamulaha wuxuu ka hadlayaa xoogga — codkiisuna wuxuu burburiyaa maskaxda shaqaalaha yar. Cadaadiska bulshada waa mid la arki karo.",tags:["Social Commentary","Power","Street"]},
+  {num:"08",title:"Maamulaha Iyo Xafiiskiisa",caption:"Qolka madow ee yar — xaaladda hawsha iyo madaxnimadu waxay ku kulmaan meel aad u cidhiidhi ah. Gacanta ku heysa CV-ga waa gacanta rajayneysa.",tags:["Fine Art","Workplace","Somaliland"]},
+];
+
+const series2=[
+  {num:"01",title:"Biyaha Dhexdooda",caption:"Xaalkii jira iyo riyada labadoodba waa run — mid baa dhulka ku jira, midna biyaha ku dhex muuqda. Muraayaddu ma been sheegto.",tags:["Surrealism","Reflection","Identity"]},
+  {num:"02",title:"Riyada Muraayada",caption:"Tuktuk-ka cilmi-nafsi ahaan wuxuu noqdaa meel u dhaxaysa xaalkii jira iyo aargoosi — mirror-ka oo kaliya ayaa muujinaya cidda uu ahaan lahaa.",tags:["Conceptual","Mirror","Ambition"]},
+  {num:"03",title:"Shahaadada Godka Hoos",caption:"Xafladda qalin-jabinta iyo godka hoose oo isku dhinac ah — waxbarashadu halkee ayay ku dhammaataa? Horumarku meel ma u dhacaa?",tags:["Education","Surrealism","Reality"]},
+  {num:"04",title:"Riyada Muraayada II",caption:"Labada nolol oo mar labaad isku muuqda — nin shaqaale ah oo muraayada ku arko ninka ku guuleystay.",tags:["Mirror","Duality","Hope"]},
+  {num:"05",title:"Qalinkii Iyo Qoriga",caption:"Graduation gown iyo diploma — laakiin xaggii militari mural-ka. Labada jidood ee nolosha Soomalida — waxbarasho mise dagaal?",tags:["Somaliland","Education","Power"]},
+  {num:"06",title:"Hoos-u-dhac Sharafeed",caption:"Suit iyo tie — laakiin khudrad ayuu iibinayaa. Hooska skyscraper-ka wuxuu muujinaa riyada gudaha ku nool. Somaliland street reality.",tags:["Somaliland","Dignity","Surrealism"]},
+  {num:"07",title:"Libaaxa Gudaha",caption:"Libaax orayo — laakiin ninka madaxa gacmaha ku haya kuma cabsanayso waxna kale. Xoogga gudaha oo aan la isticmaalin — awood badan oo is-aaminaad la'aan ku wareegsan.",tags:["Surrealism","Strength","Inner Power"]},
+];
+
+const srcs1=new Array(8).fill('');
+const srcs2=new Array(7).fill('');
+
+function buildGallery(works,srcs,containerId,seriesLabel,isAlt){
+  const container=document.getElementById(containerId);
+  container.innerHTML='';
+  works.forEach((w,i)=>{
+    const div=document.createElement('div');
+    div.className='work-item';
+    const src=srcs[i]||'';
+    div.innerHTML=`
+      <div class="work-img-wrap"><img src="${src}" alt="${w.title}" loading="${i<2?'eager':'lazy'}"></div>
+      <div class="work-info">
+        <div class="work-num">${w.num}</div>
+        <div class="work-series-tag${isAlt?' alt':''}">${seriesLabel}</div>
+        <h3 class="work-title">${w.title}</h3>
+        <p class="work-caption">${w.caption}</p>
+        <div class="work-tags">${w.tags.map(t=>`<span class="tag${isAlt?' alt':''}">${t}</span>`).join('')}</div>
+      </div>`;
+    div.onclick=()=>openLB(w,src,seriesLabel);
+    container.appendChild(div);
+  });
+}
+
+function openLB(w,src,series){
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb-series').textContent=series;
+  document.getElementById('lb-title').textContent=w.title;
+  document.getElementById('lb-caption').textContent=w.caption;
+  document.getElementById('lb').classList.add('open');
+}
+function closeLB(e){
+  if(!e||e.target===document.getElementById('lb')||e.currentTarget.classList.contains('lb-close')){
+    document.getElementById('lb').classList.remove('open');
+  }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+
+// Upload system
+const fileInput=document.createElement('input');
+fileInput.type='file';fileInput.accept='image/*';fileInput.multiple=true;fileInput.style.display='none';
+document.body.appendChild(fileInput);
+
+const banner=document.createElement('div');
+banner.id='upload-banner';
+banner.innerHTML=`
+  <div style="font-size:0.68rem;letter-spacing:2px;color:#d4a853;text-transform:uppercase">Sawirradaada ku gali</div>
+  <button id="btn1" style="background:rgba(212,168,83,0.12);border:1px solid rgba(212,168,83,0.4);color:#d4a853;padding:0.4rem 1.1rem;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;font-family:'Segoe UI',sans-serif;cursor:pointer">Hadhka (8) ↑</button>
+  <button id="btn2" style="background:rgba(124,111,212,0.12);border:1px solid rgba(124,111,212,0.4);color:#7c6fd4;padding:0.4rem 1.1rem;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;font-family:'Segoe UI',sans-serif;cursor:pointer">Muraayada (7) ↑</button>
+  <div id="ucount" style="font-size:0.6rem;color:#555;letter-spacing:1px">Ready</div>`;
+document.body.appendChild(banner);
+
+let activeSet=null;
+document.getElementById('btn1').onclick=()=>{activeSet=1;fileInput.click()};
+document.getElementById('btn2').onclick=()=>{activeSet=2;fileInput.click()};
+
+fileInput.onchange=e=>{
+  const files=Array.from(e.target.files);
+  const srcs=activeSet===1?srcs1:srcs2;
+  const max=activeSet===1?8:7;
+  let done=0;
+  files.slice(0,max).forEach((f,i)=>{
+    const r=new FileReader();
+    r.onload=ev=>{
+      srcs[i]=ev.target.result;
+      done++;
+      document.getElementById('ucount').textContent=done+'/'+Math.min(files.length,max)+' loaded';
+      if(done>=Math.min(files.length,max)){
+        if(activeSet===1){
+          buildGallery(series1,srcs1,'gallery1','Hadhka Rajada',false);
+          document.getElementById('herobg').src=srcs1[2]||srcs1[0]||'';
+          document.getElementById('btn1').textContent='✓ Hadhka';
+          document.getElementById('btn1').style.color='#4fc89a';
+        } else {
+          buildGallery(series2,srcs2,'gallery2','Muraayadda Nolosha',true);
+          document.getElementById('btn2').textContent='✓ Muraayada';
+          document.getElementById('btn2').style.color='#4fc89a';
+        }
+        setTimeout(()=>{banner.style.opacity='0.25'},4000);
+      }
+    };
+    r.readAsDataURL(f);
+  });
+  fileInput.value='';
+};
+
+// Initial build
+buildGallery(series1,srcs1,'gallery1','Hadhka Rajada',false);
+buildGallery(series2,srcs2,'gallery2','Muraayadda Nolosha',true);
+document.getElementById('herobg').src='';
+</script>
+</body>
+</html>
